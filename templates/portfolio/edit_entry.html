@@ -1,0 +1,29 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}{{ label }} — Hamza Zohaib{% endblock %}
+{% block edge %}Editor{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block content %}
+<div class="wrap narrow">
+  <p class="kicker"><span>Editor</span><span>{{ label }}</span></p>
+  <h1>{% if editing %}Update this {{ label|lower }}.{% else %}Add {{ label|lower }}.{% endif %}</h1>
+  <form class="note-form" method="post">
+    {% csrf_token %}
+    {% for field in form %}
+    <label>
+      {{ field.label }}
+      {{ field }}
+      {% if field.help_text %}<span class="form-note">{{ field.help_text }}</span>{% endif %}
+      {% if field.errors %}
+      <span class="form-note">{{ field.errors|striptags }}</span>
+      {% endif %}
+    </label>
+    {% endfor %}
+    <div class="actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn btn-ghost" href="{% url 'edit' %}">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

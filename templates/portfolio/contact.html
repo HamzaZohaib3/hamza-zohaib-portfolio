@@ -1,0 +1,69 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}Contact — Hamza Zohaib{% endblock %}
+{% block description %}Contact Hamza Zohaib in Lahore by email, phone, WhatsApp, GitHub, or LinkedIn.{% endblock %}
+{% block edge %}Open a channel{% endblock %}
+{% block main_class %}page{% endblock %}
+{% block footer_left %}Hamza Zohaib · Johar Town, Lahore{% endblock %}
+{% block footer_right %}<a href="{% url 'overview' %}">Back to the record</a>{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="kicker"><span>05 / 05 · Contact</span><span>Usually replies from Lahore</span></p>
+      <h1>Send a note. Keep it concrete.</h1>
+    </div>
+    <p>Roles, collaborations, or a question about a project. The form saves the note in this Django app. The links work on their own if you would rather write directly.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div>
+      <a class="channel" href="mailto:hamzazohaib555@gmail.com">
+        <small>Email</small>
+        <strong>hamzazohaib555@gmail.com</strong>
+      </a>
+      <a class="channel" href="tel:+923064622331">
+        <small>Phone</small>
+        <strong>+92 306 4622331</strong>
+      </a>
+      <a class="channel" href="https://wa.me/923064622331" target="_blank" rel="noopener noreferrer">
+        <small>WhatsApp</small>
+        <strong>+92 306 4622331</strong>
+      </a>
+      <a class="channel" href="https://github.com/HamzaZohaib3" target="_blank" rel="noopener noreferrer">
+        <small>GitHub</small>
+        <strong>HamzaZohaib3</strong>
+      </a>
+      <a class="channel" href="https://www.linkedin.com/in/hamzazohaib/" target="_blank" rel="noopener noreferrer">
+        <small>LinkedIn</small>
+        <strong>in/hamzazohaib</strong>
+      </a>
+      <a class="channel" href="{{ resume_url }}" download="Hamza-Zohaib-Resume.pdf">
+        <small>Resume</small>
+        <strong>Download the PDF</strong>
+      </a>
+    </div>
+
+    <form class="note-form" method="post" action="{% url 'contact' %}">
+      {% csrf_token %}
+      {% if messages %}
+        {% for message in messages %}
+        <p class="form-note" role="status">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+      {% for field in form %}
+      <label>
+        {{ field.label }}
+        {{ field }}
+        {% if field.errors %}
+        <span class="form-note">{{ field.errors|striptags }}</span>
+        {% endif %}
+      </label>
+      {% endfor %}
+      <button class="btn" type="submit">Save this note</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

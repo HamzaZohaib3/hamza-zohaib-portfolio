@@ -1,0 +1,54 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Projects — Hamza Zohaib{% endblock %}
+{% block description %}Selected projects by Hamza Zohaib: SSI 360, Sports WearHub, an IMDb-style API, an ice-cream parlor site, and Conquerors of Eridoria.{% endblock %}
+{% block edge %}Case files · selected work{% endblock %}
+{% block main_class %}page{% endblock %}
+{% block footer_right %}<a href="https://github.com/HamzaZohaib3" target="_blank" rel="noopener noreferrer">All repositories on GitHub →</a>{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="kicker"><span>03 / 05 · Projects</span><span>Eight case files</span></p>
+      <h1>{{ profile_copy.projects_heading }}</h1>
+    </div>
+    <p>{{ profile_copy.projects_quote }}</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" type="button" data-filter="backend" aria-pressed="false">Backend</button>
+    <button class="filter" type="button" data-filter="platform" aria-pressed="false">Platform</button>
+    <button class="filter" type="button" data-filter="game" aria-pressed="false">Game</button>
+    <button class="filter" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+  </div>
+
+  <div class="projects">
+    {% for project in projects %}
+      {% if project.href %}
+      <a class="project" data-tags="{{ project.filters }}" href="{{ project.href }}" target="_blank" rel="noopener noreferrer">
+      {% else %}
+      <article class="project" data-tags="{{ project.filters }}">
+      {% endif %}
+        <span class="project-no">{{ project.number }}</span>
+        <div>
+          <h2>{{ project.title }}</h2>
+          <p>{{ project.summary }}</p>
+          <div class="tags">
+            {% for tag in project.tag_list %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% if project.href %}
+        <span class="project-side">{{ project.side }}</span>
+      </a>
+        {% else %}
+        <span class="project-side">{{ project.side }}</span>
+      </article>
+        {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

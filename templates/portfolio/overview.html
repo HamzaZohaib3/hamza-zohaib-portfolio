@@ -1,0 +1,76 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}Hamza Zohaib — The Working Record{% endblock %}
+
+{% block content %}
+<section class="page">
+  <div class="wrap">
+    <p class="kicker"><span>01 / 05 · Overview</span><span>Lahore · 2026</span></p>
+    <div class="hero">
+      <div>
+        <h1>The working <em>record.</em></h1>
+        <p class="lede">A walk through the record. Work, projects, and profile each hold their own part. Open a page when you want the detail.</p>
+        <div class="actions">
+          <a class="btn" href="{% url 'projects' %}">Open the case files</a>
+          <a class="btn btn-ghost" href="{{ resume_url }}" download="Hamza-Zohaib-Resume.pdf">Download resume</a>
+        </div>
+      </div>
+      <div class="hero-aside">
+        <figure class="portrait">
+          <img src="{{ photo_url }}" alt="Portrait of Hamza Zohaib" width="280" height="280">
+          <figcaption>{{ profile_copy.caption }}</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="contents">
+      <h2>Contents</h2>
+      <div class="index-grid">
+        <a class="index-card" href="{% url 'work' %}">
+          <span class="index-no">02</span>
+          <div>
+            <h3>Work</h3>
+            <p>Roles and the work that shipped with a team.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="index-card" href="{% url 'projects' %}">
+          <span class="index-no">03</span>
+          <div>
+            <h3>Projects</h3>
+            <p>Selected builds, gathered in one place.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="index-card" href="{% url 'profile' %}">
+          <span class="index-no">04</span>
+          <div>
+            <h3>Profile</h3>
+            <p>Study, tools, certificates, and rewards.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="index-card" href="{% url 'contact' %}">
+          <span class="index-no">05</span>
+          <div>
+            <h3>Contact</h3>
+            <p>Email, phone, WhatsApp, GitHub, and LinkedIn.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="How to read the record">
+  <div class="wrap">
+    <div>
+      <p class="kicker"><span>How to read it</span><span>Five pages</span></p>
+      <h2>Start anywhere. Each page is one part of the same record.</h2>
+      <p>Work is time spent with teams. Projects are selected builds. Profile holds study, certificates, and rewards. Contact is how to write back.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

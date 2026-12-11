@@ -1,0 +1,36 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Work — Hamza Zohaib{% endblock %}
+{% block description %}Work history for Hamza Zohaib: Strategic Systems International, PureLogics, Ezitech Institute, and Microsoft Learn Student Ambassadors at UCP.{% endblock %}
+{% block edge %}Service log · Lahore{% endblock %}
+{% block main_class %}page{% endblock %}
+{% block footer_right %}<a href="{% url 'projects' %}">Next: Projects →</a>{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="kicker"><span>02 / 05 · Work</span><span>2024 — 2026</span></p>
+      <h1>{{ profile_copy.work_heading }}</h1>
+    </div>
+    <p>{{ profile_copy.work_quote }}</p>
+  </div>
+
+  <div class="log">
+    {% for job in jobs %}
+    <article class="entry">
+      <p class="when">{{ job.when }}{% if job.place %}<br>{{ job.place }}{% endif %}</p>
+      <div>
+        <h2>{{ job.title }}</h2>
+        <p class="org">{{ job.org }}</p>
+        <ul>
+          {% for point in job.points %}
+          <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

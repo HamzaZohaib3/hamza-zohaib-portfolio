@@ -1,0 +1,96 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}Profile — Hamza Zohaib{% endblock %}
+{% block description %}Profile of Hamza Zohaib: BS Computer Science from the University of Central Punjab, backend skills, certifications, and student awards.{% endblock %}
+{% block edge %}{{ profile_copy.edge_label }}{% endblock %}
+{% block main_class %}page{% endblock %}
+{% block footer_right %}<a href="{% url 'contact' %}">Next: Contact →</a>{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <p class="kicker"><span>04 / 05 · Profile</span><span>{{ profile_copy.place_label }}</span></p>
+  <div class="profile">
+    <figure class="portrait">
+      <img src="{{ photo_url }}" alt="Portrait of Hamza Zohaib" width="280" height="280">
+      <figcaption>{{ profile_copy.caption }}</figcaption>
+    </figure>
+    <div class="prose">
+      <h1>{{ profile_copy.headline }}</h1>
+      <p class="lede">{{ profile_copy.intro }}</p>
+      <p>{{ profile_copy.story }}</p>
+      <blockquote class="quote">
+        {{ profile_copy.quote }}
+        <cite>{{ profile_copy.quote_name }}</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="split">
+    <section class="panel">
+      <h2>Education</h2>
+      {% if education %}
+      <ul class="plain-list">
+        {% for item in education %}
+        <li>
+          <strong>{{ item.title }}</strong>
+          {% if item.detail %}<span>{{ item.detail }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="org">None listed yet.</p>
+      {% endif %}
+    </section>
+    <section class="panel">
+      <h2>Tools I reach for</h2>
+      <p class="org">Bars show emphasis, not a scored rating.</p>
+      {% for skill in skills %}
+      <div class="skill-row"><span>{{ skill.name }}</span><div class="meter" aria-hidden="true"><span style="width:{{ skill.emphasis }}%"></span></div></div>
+      {% empty %}
+      <p class="org">None listed yet.</p>
+      {% endfor %}
+    </section>
+  </div>
+
+  <div class="split">
+    <section class="panel">
+      <h2>Also on the bench</h2>
+      <ul class="plain-list">
+        <li><strong>Studying</strong><span>NumPy, Pandas, scikit-learn, transformers, LLMs, RAG, LangChain</span></li>
+        <li><strong>Data</strong><span>PostgreSQL, SQL Server, SQLite</span></li>
+        <li><strong>Practice</strong><span>Docker, Postman, AWS Academy Cloud Foundations</span></li>
+        <li><strong>Also used</strong><span>Angular, C, C++, HTML, CSS, Unity</span></li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Certificates</h2>
+      {% if certificates %}
+      <ul class="plain-list">
+        {% for item in certificates %}
+        <li>
+          <strong>{{ item.title }}</strong>
+          {% if item.detail %}<span>{{ item.detail }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="org">None listed yet.</p>
+      {% endif %}
+      <h2 class="panel-follow">Rewards</h2>
+      {% if rewards %}
+      <ul class="plain-list">
+        {% for item in rewards %}
+        <li>
+          <strong>{{ item.title }}</strong>
+          {% if item.detail %}<span>{{ item.detail }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="org">None listed yet.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

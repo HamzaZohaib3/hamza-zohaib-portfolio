@@ -1,0 +1,204 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Edit — Hamza Zohaib{% endblock %}
+{% block description %}Edit the portrait, résumé, experience, certificates, and rewards.{% endblock %}
+{% block edge %}Editor{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <p class="kicker"><span>Editor</span><span>{{ owner_email }}</span></p>
+  <div class="page-head">
+    <div>
+      <h1>Keep the record current.</h1>
+    </div>
+    <p>Upload a new picture or résumé, and add experience, education, tools, certificates, or rewards. Visitors can read these pages. They cannot change them.</p>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+    <p class="form-note" role="status">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  <section class="panel editor-block">
+    <h2>Portrait, résumé, and introduction</h2>
+    <form class="note-form" method="post" action="{% url 'edit' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for field in form %}
+      <label>
+        {{ field.label }}
+        {{ field }}
+        {% if field.errors %}
+        <span class="form-note">{{ field.errors|striptags }}</span>
+        {% endif %}
+      </label>
+      {% endfor %}
+      <button class="btn" type="submit">Save</button>
+    </form>
+  </section>
+
+  <section class="panel editor-block">
+    <h2>Work and projects pages</h2>
+    <form class="note-form" method="post" action="{% url 'edit' %}">
+      {% csrf_token %}
+      <input type="hidden" name="form" value="pages">
+      {% for field in pages %}
+      <label>
+        {{ field.label }}
+        {{ field }}
+        {% if field.errors %}
+        <span class="form-note">{{ field.errors|striptags }}</span>
+        {% endif %}
+      </label>
+      {% endfor %}
+      <button class="btn" type="submit">Save headings</button>
+    </form>
+  </section>
+
+  <section class="panel editor-block">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <a class="btn btn-ghost" href="{% url 'entry_new' 'project' %}">Add a project</a>
+    </div>
+    <p class="org">Mark a project as backend, platform, hardware, or a game. It can be more than one.</p>
+    {% for item in projects %}
+    <div class="manage-row">
+      <div>
+        <strong>{{ item.title }}</strong>
+        <span>{{ item.filters|default:"No kind yet" }}</span>
+      </div>
+      <div class="manage-actions">
+        <a href="{% url 'entry_edit' 'project' item.pk %}">Edit</a>
+        <form class="row-form" method="post" action="{% url 'entry_delete' 'project' item.pk %}">
+          {% csrf_token %}
+          <button class="text-button" type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="org">No projects yet.</p>
+    {% endfor %}
+  </section>
+
+  <section class="panel editor-block">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <a class="btn btn-ghost" href="{% url 'entry_new' 'experience' %}">Add experience</a>
+    </div>
+    {% for item in experiences %}
+    <div class="manage-row">
+      <div>
+        <strong>{{ item.title }}</strong>
+        <span>{{ item.org }}{% if item.when %} · {{ item.when }}{% endif %}</span>
+      </div>
+      <div class="manage-actions">
+        <a href="{% url 'entry_edit' 'experience' item.pk %}">Edit</a>
+        <form class="row-form" method="post" action="{% url 'entry_delete' 'experience' item.pk %}">
+          {% csrf_token %}
+          <button class="text-button" type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="org">No experience yet.</p>
+    {% endfor %}
+  </section>
+
+  <section class="panel editor-block">
+    <div class="section-head">
+      <h2>Education</h2>
+      <a class="btn btn-ghost" href="{% url 'entry_new' 'education' %}">Add education</a>
+    </div>
+    {% for item in education %}
+    <div class="manage-row">
+      <div>
+        <strong>{{ item.title }}</strong>
+        {% if item.detail %}<span>{{ item.detail }}</span>{% endif %}
+      </div>
+      <div class="manage-actions">
+        <a href="{% url 'entry_edit' 'education' item.pk %}">Edit</a>
+        <form class="row-form" method="post" action="{% url 'entry_delete' 'education' item.pk %}">
+          {% csrf_token %}
+          <button class="text-button" type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="org">No education yet.</p>
+    {% endfor %}
+  </section>
+
+  <section class="panel editor-block">
+    <div class="section-head">
+      <h2>Tools I reach for</h2>
+      <a class="btn btn-ghost" href="{% url 'entry_new' 'skill' %}">Add a tool</a>
+    </div>
+    {% for item in skills %}
+    <div class="manage-row">
+      <div>
+        <strong>{{ item.name }}</strong>
+        <span>Bar length {{ item.emphasis }}</span>
+      </div>
+      <div class="manage-actions">
+        <a href="{% url 'entry_edit' 'skill' item.pk %}">Edit</a>
+        <form class="row-form" method="post" action="{% url 'entry_delete' 'skill' item.pk %}">
+          {% csrf_token %}
+          <button class="text-button" type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="org">No tools yet.</p>
+    {% endfor %}
+  </section>
+
+  <section class="panel editor-block">
+    <div class="section-head">
+      <h2>Certificates</h2>
+      <a class="btn btn-ghost" href="{% url 'entry_new' 'certificate' %}">Add certificate</a>
+    </div>
+    {% for item in certificates %}
+    <div class="manage-row">
+      <div>
+        <strong>{{ item.title }}</strong>
+        {% if item.detail %}<span>{{ item.detail }}</span>{% endif %}
+      </div>
+      <div class="manage-actions">
+        <a href="{% url 'entry_edit' 'certificate' item.pk %}">Edit</a>
+        <form class="row-form" method="post" action="{% url 'entry_delete' 'certificate' item.pk %}">
+          {% csrf_token %}
+          <button class="text-button" type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="org">No certificates yet.</p>
+    {% endfor %}
+  </section>
+
+  <section class="panel editor-block">
+    <div class="section-head">
+      <h2>Rewards</h2>
+      <a class="btn btn-ghost" href="{% url 'entry_new' 'reward' %}">Add reward</a>
+    </div>
+    {% for item in rewards %}
+    <div class="manage-row">
+      <div>
+        <strong>{{ item.title }}</strong>
+        {% if item.detail %}<span>{{ item.detail }}</span>{% endif %}
+      </div>
+      <div class="manage-actions">
+        <a href="{% url 'entry_edit' 'reward' item.pk %}">Edit</a>
+        <form class="row-form" method="post" action="{% url 'entry_delete' 'reward' item.pk %}">
+          {% csrf_token %}
+          <button class="text-button" type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="org">No rewards yet.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

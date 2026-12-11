@@ -1,0 +1,30 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Sign in — Hamza Zohaib{% endblock %}
+{% block description %}Sign in to edit Hamza Zohaib’s portfolio.{% endblock %}
+{% block edge %}Editor sign-in{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block content %}
+<div class="wrap narrow">
+  <p class="kicker"><span>Editor</span><span>{{ owner_email }}</span></p>
+  <h1>{% if setup %}Choose a password.{% else %}Sign in.{% endif %}</h1>
+  <p class="lede">Only {{ owner_email }} can change the portrait, the résumé, experience, education, tools, certificates, and rewards. Everyone else can read the record.</p>
+  <form class="note-form" method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    {% for field in form %}
+    <label>
+      {{ field.label }}
+      {{ field }}
+      {% if field.errors %}
+      <span class="form-note">{{ field.errors|striptags }}</span>
+      {% endif %}
+    </label>
+    {% endfor %}
+    {% if form.non_field_errors %}
+    <p class="form-note">{{ form.non_field_errors|striptags }}</p>
+    {% endif %}
+    <button class="btn" type="submit">{% if setup %}Save this password{% else %}Sign in{% endif %}</button>
+  </form>
+</div>
+{% endblock %}
